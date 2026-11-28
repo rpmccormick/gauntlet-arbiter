@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gauntlet-arbiter"
+version = "0.1.0"
+description = "Zero-dependency CLI for Blind 3-Model Adversarial Code Review + Anti-Paranoia Arbiter gating on any Git repository, diff, or PR."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [
+  {name = "Ryan McCormick"}
+]
+keywords = [
+  "code-review",
+  "llm",
+  "multi-agent",
+  "adversarial-testing",
+  "static-analysis",
+  "git",
+  "ci-cd",
+  "openai",
+  "anthropic",
+  "gemini",
+  "openrouter",
+  "ollama"
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0.0",
+]
+
+[project.scripts]
+gauntlet = "gauntlet_arbiter.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["gauntlet_arbiter*"]

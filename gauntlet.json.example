@@ -1,0 +1,16 @@
+{
+  "name": "my-service",
+  "default_base_ref": "origin/main",
+  "guardrails": [
+    "Reject speculative theoretical scenarios that lack a concrete reproduction input or trigger.",
+    "Never allow unparameterized SQL, raw HTML interpolation without escaping, or hardcoded secrets.",
+    "Preserve backward compatibility on documented JSON response fields."
+  ],
+  "domain_focus": {
+    "logic": "State transitions, race conditions, rollback/cleanup paths, and financial/numeric precision.",
+    "security": "Authentication/authorization boundaries, tenant isolation, XSS/SQL/command injection, and secret handling.",
+    "contract": "Request/response schema parity, null/empty string edge inputs, and error status codes."
+  },
+  "stage1_cmd": null,
+  "stage4_cmd": ["python3", "-m", "unittest", "discover", "-s", "tests"]
+}
